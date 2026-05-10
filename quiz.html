@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="diseases.html">Diseases</a>
+<a href="diet.html">Diet</a>
+<a href="activity.html">Activity</a>
+<a href="lifestyle.html">Lifestyle</a>
+<a href="quiz.html">Quiz</a>
+</nav>
+
+<header>
+<h1>Health Quiz</h1>
+</header>
+
+<section>
+
+<div class="card">
+
+<p>1. Obesity is caused by?</p>
+<input type="radio" name="q1" value="correct"> Junk food<br>
+<input type="radio" name="q1" value="wrong"> Exercise<br>
+
+<p>2. Healthy sleep?</p>
+<input type="radio" name="q2" value="correct"> 7–8 hours<br>
+<input type="radio" name="q2" value="wrong"> 3 hours<br>
+
+<p>3. Healthy food?</p>
+<input type="radio" name="q3" value="correct"> Fruits<br>
+<input type="radio" name="q3" value="wrong"> Chips<br>
+
+<br>
+<button onclick="checkScore()">Submit</button>
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<script>
+function checkScore() {
+    let score = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+
+    if (q1 && q1.value === "correct") score++;
+    if (q2 && q2.value === "correct") score++;
+    if (q3 && q3.value === "correct") score++;
+
+    document.getElementById("result").innerText =
+        "Score: " + score + "/3";
+}
+</script>
+
+</body>
+</html>
